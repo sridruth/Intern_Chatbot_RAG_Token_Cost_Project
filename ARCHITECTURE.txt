@@ -1,0 +1,23 @@
+Policy Chatbot — logical architecture
+=====================================
+
+Browser or REST client
+    |
+    v
+Spring Boot ChatController
+    |-- UserRateLimiter: per X-User-Id (or remote IP), fixed 60-second window
+    |-- ChatService: validates request, selects chunks, bounds prompt, checks budget
+    |      |-- PolicyRetriever: classpath policy files -> line-sized chunks -> 512-dim
+    |      |                     feature-hash vectors + cosine/lexical ranking
+    |      |-- ConversationMemory: bounded recent message window, in-memory
+    |      |-- UsageLedger: per-user/day token/cost totals and blocked requests
+    |      |-- OpenAiChatClient: configurable OpenAI-compatible chat completions
+    |                         (only called when OPENAI_API_KEY is set)
+    v
+Grounded answer + source filenames + token/cost breakdown
+
+The local vector index and accounting are in-memory and reset on process restart.
+Feature-hashing is a dependency-free local embedding approximation, not a hosted
+semantic embedding model; for production replace it with a real embedding model
+and persistent vector store. In no-key mode the app returns retrieved policy text
+verbatim, never fabricating facts for unsupported questions.

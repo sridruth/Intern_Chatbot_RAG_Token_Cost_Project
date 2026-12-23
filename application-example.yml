@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+ai:
+  model: gpt-4o-mini
+  # Set OPENAI_API_KEY in the process environment; do not put keys in this file.
+  base-url: https://api.openai.com/v1
+  max-input-tokens: 4000
+  max-output-tokens: 500
+  max-context-chunks: 5
+  max-history-tokens: 1200
+  # Set these to the current provider price in USD per 1,000 tokens.
+  input-cost-per-1k-tokens: 0.0
+  output-cost-per-1k-tokens: 0.0
+  max-daily-tokens-per-user: 10000
+  max-daily-cost-per-user: 0.10
+
+rate-limit:
+  requests-per-minute: 10
