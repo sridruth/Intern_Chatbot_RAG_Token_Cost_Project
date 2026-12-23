@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy Chatbot</title>
+  <style>
+    body{font:16px system-ui;max-width:760px;margin:3rem auto;padding:0 1rem;color:#172033}
+    textarea{width:100%;min-height:90px;padding:10px}button{padding:10px 16px;margin:8px 0}
+    .answer{white-space:pre-wrap;background:#f3f5f8;padding:1rem;border-radius:8px}
+    small{color:#586174}
+  </style>
+</head>
+<body>
+  <h1>Company Policy Chatbot</h1>
+  <p>Ask a question about the fictional employee policies.</p>
+  <textarea id="question" maxlength="2000" placeholder="How many annual leave days do I get?"></textarea>
+  <br><button id="ask">Ask</button> <button id="clear">Clear conversation</button>
+  <div id="answer" class="answer" hidden></div><p id="meta"></p>
+  <script>
+    const conversationId = crypto.randomUUID();
+    const headers = {"Content-Type":"application/json","X-User-Id":"demo-user"};
+    document.querySelector("#ask").onclick = async () => {
+      const message = document.querySelector("#question").value.trim();
+      if (!message) return;
+      const response = await fetch("/api/chat",{method:"POST",headers,body:JSON.stringify({conversationId,message})});
+      const data = await response.json();
+      document.querySelector("#answer").hidden = false;
+      document.querySelector("#answer").textContent = data.answer || data.error;
+      document.querySelector("#meta").textContent = data.usage
+        ? `Sources: ${data.sources.join(", ") || "none"} | Input ${data.usage.inputTokens} tokens (context ${data.usage.contextTokens}, history ${data.usage.historyTokens}) | Output ${data.usage.outputTokens} | Estimated cost ${data.usage.estimatedCost}`
+        : "";
+    };
+    document.querySelector("#clear").onclick = async () => {
+      await fetch(`/api/conversations/${conversationId}`,{method:"DELETE"});
+      document.querySelector("#answer").hidden = true;
+      document.querySelector("#meta").textContent = "Conversation cleared.";
+    };
+  </script>
+</body>
+</html>
