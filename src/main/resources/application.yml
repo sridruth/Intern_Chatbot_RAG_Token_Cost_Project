@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: policy-chatbot
+ai:
+  model: ${AI_MODEL:gpt-4o-mini}
+  api-key: ${OPENAI_API_KEY:}
+  base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+  max-input-tokens: ${AI_MAX_INPUT_TOKENS:4000}
+  max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:500}
+  max-context-chunks: ${AI_MAX_CONTEXT_CHUNKS:5}
+  max-history-tokens: ${AI_MAX_HISTORY_TOKENS:1200}
+  input-cost-per-1k-tokens: ${AI_INPUT_COST_PER_1K_TOKENS:0.0}
+  output-cost-per-1k-tokens: ${AI_OUTPUT_COST_PER_1K_TOKENS:0.0}
+  max-daily-tokens-per-user: ${AI_MAX_DAILY_TOKENS_PER_USER:10000}
+  max-daily-cost-per-user: ${AI_MAX_DAILY_COST_PER_USER:0.10}
+rate-limit:
+  requests-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:10}
